@@ -13,14 +13,43 @@
     <link rel="stylesheet" href="css/base.css" />
   </head>
   <body style="padding: var(--space-5) var(--gutter)">
+    <div
+      style="
+        height: 8px;
+        width: 80px;
+        background: var(--pop);
+        border-radius: 4px;
+        margin-bottom: var(--space-3);
+      "
+    ></div>
+
     <h1>Heading one</h1>
     <h2>Heading two</h2>
     <h3>Heading three</h3>
+
     <p>
       Body text should read comfortably.
       <a href="#">A link with a visible focus state.</a>
     </p>
     <p style="color: var(--muted)">Muted secondary text.</p>
+
+    <div
+      style="
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-m);
+        box-shadow: var(--shadow);
+        padding: var(--space-4);
+        margin: var(--space-4) 0;
+        max-width: 420px;
+      "
+    >
+      <h3>A card on the surface color</h3>
+      <p style="color: var(--muted)">
+        Cards use --surface, --line and --shadow.
+      </p>
+    </div>
+
     <button
       style="
         background: var(--accent);
@@ -28,6 +57,8 @@
         border: 0;
         padding: var(--space-3) var(--space-4);
         border-radius: var(--radius-m);
+        cursor: pointer;
+        font-weight: 700;
       "
     >
       Accent button
