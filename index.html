@@ -3,65 +3,352 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Token test</title>
+
+    <title>
+      Swarnavo Ray | MERN Stack Developer | Deloitte Associate Analyst
+    </title>
+
+    <meta
+      name="description"
+      content="Portfolio of Swarnavo Ray, MERN Stack Developer and Deloitte Associate Analyst specializing in QA Automation and software development."
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap"
     />
+
     <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <script src="js/main.js" defer></script>
   </head>
-  <body style="padding: var(--space-5) var(--gutter)">
-    <div
-      style="
-        height: 8px;
-        width: 80px;
-        background: var(--pop);
-        border-radius: 4px;
-        margin-bottom: var(--space-3);
-      "
-    ></div>
 
-    <h1>Heading one</h1>
-    <h2>Heading two</h2>
-    <h3>Heading three</h3>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <p>
-      Body text should read comfortably.
-      <a href="#">A link with a visible focus state.</a>
-    </p>
-    <p style="color: var(--muted)">Muted secondary text.</p>
+    <header class="site-header">
+      <a class="logo" href="#home" aria-label="Swarnavo Ray, back to top">SR</a>
 
-    <div
-      style="
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-m);
-        box-shadow: var(--shadow);
-        padding: var(--space-4);
-        margin: var(--space-4) 0;
-        max-width: 420px;
-      "
-    >
-      <h3>A card on the surface color</h3>
-      <p style="color: var(--muted)">
-        Cards use --surface, --line and --shadow.
-      </p>
-    </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <button
-      style="
-        background: var(--accent);
-        color: var(--accent-contrast);
-        border: 0;
-        padding: var(--space-3) var(--space-4);
-        border-radius: var(--radius-m);
-        cursor: pointer;
-        font-weight: 700;
-      "
-    >
-      Accent button
-    </button>
+    <main id="main">
+      <!-- HERO SECTION -->
+      <section id="home" aria-labelledby="hero-title">
+        <p>MERN Stack Developer | Deloitte Associate Analyst – QA Automation</p>
+
+        <h1 id="hero-title">Swarnavo Ray</h1>
+
+        <p>
+          I build full-stack web applications and AI-powered solutions,
+          combining software development with quality engineering to create
+          reliable and user-focused digital experiences.
+        </p>
+
+        <p>
+          <a href="#work">View my work</a>
+          <a href="#contact">Get in touch</a>
+          <a href="assets/cv.pdf" download>Download CV</a>
+        </p>
+
+        <img
+          src="assets/images/profile.jpg"
+          width="600"
+          height="750"
+          alt="Portrait of Swarnavo Ray"
+        />
+      </section>
+
+      <!-- PROJECTS SECTION -->
+      <section id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected Work</h2>
+
+        <p>
+          A collection of full-stack applications and AI-powered projects
+          showcasing my interests in software development, problem-solving, and
+          emerging technologies.
+        </p>
+
+        <ul>
+          <!-- SMART NOTE MANAGER -->
+          <li>
+            <article>
+              <img
+                src="assets/images/project-1.jpg"
+                width="800"
+                height="500"
+                loading="lazy"
+                alt="Smart Note Manager project"
+              />
+
+              <h3>Smart Note Manager</h3>
+
+              <p>
+                An AI-powered note management platform that converts PDFs,
+                YouTube videos, audio recordings, and text into structured
+                notes, summaries, and actionable insights.
+              </p>
+
+              <ul aria-label="Tools used">
+                <li>React.js</li>
+                <li>Node.js</li>
+                <li>Express.js</li>
+                <li>MongoDB</li>
+                <li>Groq API</li>
+              </ul>
+
+              <p>
+                <a href="YOUR_SMART_NOTE_MANAGER_DEMO_URL"> View project </a>
+                <a
+                  href="https://github.com/SwarnavoRay005/Smart-Note-Manager"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Source code
+                </a>
+              </p>
+            </article>
+          </li>
+
+          <!-- REZFIT -->
+          <li>
+            <article>
+              <img
+                src="assets/images/project-2.jpg"
+                width="800"
+                height="500"
+                loading="lazy"
+                alt="RezFit AI Resume Analyzer project"
+              />
+
+              <h3>RezFit – AI Resume Analyzer</h3>
+
+              <p>
+                An AI-powered resume analyzer that evaluates job compatibility,
+                identifies skill gaps, generates personalized cover letters, and
+                provides interview preparation.
+              </p>
+
+              <ul aria-label="Tools used">
+                <li>React.js</li>
+                <li>Node.js</li>
+                <li>Express.js</li>
+                <li>MongoDB</li>
+                <li>Groq API</li>
+              </ul>
+
+              <p>
+                <a href="YOUR_REZFIT_DEMO_URL">View project</a>
+                <a
+                  href="https://github.com/SwarnavoRay005/RezFit"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Source code
+                </a>
+              </p>
+            </article>
+          </li>
+
+          <!-- FINTRACK -->
+          <li>
+            <article>
+              <img
+                src="assets/images/project-3.jpg"
+                width="800"
+                height="500"
+                loading="lazy"
+                alt="FinTrack personal finance management project"
+              />
+
+              <h3>FinTrack – Personal Finance Management</h3>
+
+              <p>
+                A full-stack finance management application featuring expense
+                tracking, budgeting, savings goals, financial analytics, and
+                automated recurring transactions.
+              </p>
+
+              <ul aria-label="Tools used">
+                <li>React.js</li>
+                <li>Node.js</li>
+                <li>Express.js</li>
+                <li>MongoDB</li>
+                <li>JWT</li>
+              </ul>
+
+              <p>
+                <a href="YOUR_FINTRACK_DEMO_URL">View project</a>
+                <a
+                  href="https://github.com/SwarnavoRay005/FinTrack"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Source code
+                </a>
+              </p>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About Me</h2>
+
+        <p>
+          I'm Swarnavo Ray, a BCA graduate from the Institute of Engineering and
+          Management, Kolkata, currently working as an Associate Analyst at
+          Deloitte in QA Automation and Software Testing. I have a strong
+          interest in full-stack development, particularly the MERN stack, and
+          enjoy building scalable web applications and AI-powered solutions.
+        </p>
+
+        <p>
+          My technical interests span software development, automation,
+          artificial intelligence, and problem-solving. I enjoy continuously
+          learning new technologies and building practical solutions. Currently
+          based in Bengaluru, India.
+        </p>
+
+        <h3>Technical Skills</h3>
+
+        <ul>
+          <li>C, C++, Java, JavaScript</li>
+          <li>HTML5, CSS3, React.js</li>
+          <li>Node.js, Express.js, REST APIs</li>
+          <li>MongoDB, MySQL</li>
+          <li>Git, GitHub, Postman, VS Code</li>
+          <li>Selenium, JUnit, Mockito</li>
+          <li>Python, Flask, Scikit-learn</li>
+          <li>Groq API, LLM Integration</li>
+          <li>Data Structures, OOP, DBMS</li>
+        </ul>
+      </section>
+
+      <!-- EXPERIENCE SECTION -->
+      <section id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience & Education</h2>
+
+        <ol>
+          <li>
+            <h3>Associate Analyst – Deloitte</h3>
+            <p><time datetime="2026-07">July 2026</time> to Present</p>
+            <p>
+              Working in QA Automation and Software Testing, with exposure to
+              software quality engineering, testing methodologies, and
+              automation technologies.
+            </p>
+          </li>
+
+          <li>
+            <h3>Web Development Intern – Euphoria GenX</h3>
+            <p>
+              <time datetime="2025-05">May 2025</time> to
+              <time datetime="2025-07">July 2025</time>
+            </p>
+            <p>
+              Gained hands-on experience in full-stack web development using
+              React.js, Node.js, Express.js, and MongoDB.
+            </p>
+          </li>
+
+          <li>
+            <h3>Bachelor of Computer Applications – IEM, Kolkata</h3>
+            <p>
+              <time datetime="2023">2023</time> to
+              <time datetime="2026">2026</time>
+            </p>
+            <p>
+              Graduated with a CGPA of 9.40/10. Recipient of the Mrs. Maya
+              Chakrabarti Award for Academic Excellence 2026.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Let's Connect</h2>
+
+        <p>
+          I'm always interested in connecting with fellow developers, exploring
+          new technologies, and discussing opportunities in software development
+          and engineering.
+        </p>
+
+        <p>
+          <a href="mailto:YOUR_EMAIL_ADDRESS">YOUR_EMAIL_ADDRESS</a>
+        </p>
+
+        <form>
+          <p>
+            <label for="name">Your name</label><br />
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="email">Your email</label><br />
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </p>
+
+          <p>
+            <label for="message">Message</label><br />
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </p>
+
+          <button type="submit">Send message</button>
+        </form>
+
+        <ul aria-label="Social profiles">
+          <li>
+            <a
+              href="https://github.com/SwarnavoRay005"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              GitHub
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="YOUR_LINKEDIN_URL"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>&copy; 2026 Swarnavo Ray. Designed and coded by me.</p>
+      <p><a href="#home">Back to top</a></p>
+    </footer>
   </body>
 </html>
