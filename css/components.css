@@ -1,0 +1,55 @@
+/* ========== BUTTONS AND LINKS ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.85rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius-m);
+  font: 700 var(--step-0) / 1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.btn--primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, black);
+}
+
+.btn--ghost {
+  border-color: var(--text);
+  background: transparent;
+  color: var(--text);
+}
+.btn--ghost:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Quiet text link with a marigold underline */
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--pop);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.link-quiet:hover {
+  color: var(--accent);
+}
+.link-quiet svg {
+  flex: none;
+}
