@@ -1,15 +1,19 @@
-# Portfolio
+# Swarnavo Ray | Portfolio
 
 Personal portfolio built with plain HTML, CSS and JavaScript.
 
 ## Status
-
-Work in progress (Day 2 of 14).
+Version 1.0: static, responsive and accessible. Animation, filters and
+deployment are next.
 
 ## Stack
+HTML5 · CSS3 (Grid, Flexbox, custom properties) · Vanilla JavaScript
 
-HTML5 · CSS3 · Vanilla JavaScript
+## Features
+- Responsive layout from 320px upward
+- Light and dark themes through design tokens
+- Accessible mobile menu with keyboard support
+- Semantic HTML with skip link and landmarks
 
-## Design
-
-Warm palette: marigold and oxblood (light), espresso and marigold (dark).
+## Run locally
+Open `index.html` with the VS Code Live Server extension.
