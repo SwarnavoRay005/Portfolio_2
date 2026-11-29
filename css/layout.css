@@ -180,17 +180,6 @@ main > section {
   }
 }
 
-@media (max-width: 560px) {
-  .site-header {
-    flex-wrap: wrap;
-    row-gap: 0;
-    padding-block: var(--space-2);
-  }
-  .site-header nav ul {
-    gap: var(--space-3);
-  }
-}
-
 /* ========== SECTION HEADINGS AND TEXT ========== */
 .section-head {
   max-width: 46rem;
@@ -336,5 +325,126 @@ main > section {
   .contact-grid {
     grid-template-columns: 1fr;
     gap: var(--space-5);
+  }
+}
+
+/* ========== MOBILE MENU ========== */
+
+/* Hidden on desktop, and also hidden if JavaScript fails */
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+.menu-toggle:hover {
+  background: var(--surface);
+}
+
+/* The hamburger: one span plus two pseudo-elements */
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+.menu-icon {
+  position: relative;
+}
+.menu-icon::before,
+.menu-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+.menu-icon::before {
+  top: -6px;
+}
+.menu-icon::after {
+  top: 6px;
+}
+
+/* Open state: the middle line fades and the other two cross into an X */
+.menu-toggle[aria-expanded='true'] .menu-icon {
+  background: transparent;
+}
+.menu-toggle[aria-expanded='true'] .menu-icon::before {
+  transform: translateY(6px) rotate(45deg);
+}
+.menu-toggle[aria-expanded='true'] .menu-icon::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 640px) {
+  /* These rules only apply when JavaScript is running (the .js class) */
+  .js .menu-toggle {
+    display: grid;
+  }
+
+  .js .site-header nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: var(--space-2) var(--gutter) var(--space-4);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    /* Closed: invisible, out of the tab order, and slightly raised */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--dur-med) var(--ease-out),
+      transform var(--dur-med) var(--ease-out),
+      visibility 0s linear var(--dur-med);
+  }
+  .js .site-header nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .js .site-header nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+  .js .site-header nav a {
+    display: block;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--step-1);
+  }
+  .js .site-header nav li:last-child a {
+    border-bottom: 0;
+  }
+  /* The slide-in underline is for desktop only */
+  .js .site-header nav a::after {
+    display: none;
+  }
+  .js .site-header nav a:hover {
+    color: var(--accent);
+  }
+}
+
+/* ========== SMALL PHONES ========== */
+@media (max-width: 560px) {
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .hero-photo {
+    width: min(100%, 300px);
   }
 }

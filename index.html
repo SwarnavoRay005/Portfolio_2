@@ -4,6 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
     <title>Swarnavo Ray | Full Stack Developer and QA Automation</title>
 
     <meta
@@ -30,7 +34,7 @@
     <header class="site-header">
       <a class="logo" href="#home" aria-label="Swarnavo Ray, back to top">SR</a>
 
-      <nav aria-label="Primary">
+      <nav id="primary-nav" aria-label="Primary">
         <ul>
           <li><a href="#work">Work</a></li>
           <li><a href="#about">About</a></li>
@@ -38,6 +42,16 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Menu"
+      >
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
     </header>
 
     <main id="main">

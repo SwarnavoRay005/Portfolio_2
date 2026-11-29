@@ -193,3 +193,24 @@
     padding: var(--space-4);
   }
 }
+
+/* ========== SMALL-SCREEN COMPONENT FIXES ========== */
+@media (max-width: 560px) {
+  .email-link {
+    font-size: clamp(1.15rem, 6vw, var(--step-2));
+  }
+  .social .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* Larger tap targets, but only on touchscreens */
+@media (pointer: coarse) {
+  .link-quiet {
+    padding-block: 0.6rem;
+  }
+  .chips li {
+    padding-block: 0.4rem;
+  }
+}
