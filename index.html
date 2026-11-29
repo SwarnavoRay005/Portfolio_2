@@ -25,10 +25,18 @@
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"
+      defer
+    ></script>
     <script src="js/main.js" defer></script>
+    <script src="js/motion.js" defer></script>
   </head>
 
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -59,7 +67,12 @@
       <section id="home" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">Swarnavo Ray</h1>
-          <p class="hero-role">Full Stack Developer | QA Automation</p>
+          <p
+            class="hero-role"
+            data-roles="QA Automation Engineer|MERN Stack Developer|AI-Powered Web Apps"
+          >
+            Full Stack Developer | QA Automation
+          </p>
           <p class="hero-lead">
             I build full-stack web applications and AI-powered solutions, with a
             focus on modern web technologies, software quality, and creating
@@ -227,8 +240,7 @@
             </article>
           </li>
 
-          <!-- Smart Crop Recommendation -->
-
+          <!-- SMART CROP ADVISOR -->
           <li>
             <article class="card">
               <img
@@ -240,7 +252,7 @@
               />
               <div class="card-body">
                 <h3>
-                  Smart Crop Advisor – AI-Powered Crop & Fertilizer
+                  Smart Crop Advisor – AI-Powered Crop &amp; Fertilizer
                   Recommendation
                 </h3>
                 <p>
@@ -433,6 +445,7 @@
                 name="message"
                 rows="5"
                 required
+                data-lenis-prevent
               ></textarea>
             </div>
 
