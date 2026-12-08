@@ -36,21 +36,17 @@
   }
 
   /* 2. Reveal on scroll */
+  /* 2. Reveal on scroll */
   function initReveal() {
     if (!("IntersectionObserver" in window)) return;
 
-    const targets = document.querySelectorAll(
-      [
-        ".section-head",
-        ".project-grid > li",
-        ".about-grid > *",
-        ".timeline > li",
-        ".contact-grid > *",
-      ].join(","),
-    );
-
-    // JavaScript adds the class itself, so without JavaScript nothing is hidden
-    targets.forEach((el) => el.classList.add("reveal"));
+    const selectors = [
+      ".section-head",
+      ".project-grid > li",
+      ".about-grid > *",
+      ".timeline > li",
+      ".contact-grid > *",
+    ].join(",");
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -69,7 +65,22 @@
       { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
 
-    targets.forEach((el) => observer.observe(el));
+    // Hide and watch every matching element inside a scope, skipping ones already handled
+    function watch(scope) {
+      scope.querySelectorAll(selectors).forEach((el) => {
+        if (el.classList.contains("reveal")) return;
+        // JavaScript adds the class itself, so without JavaScript nothing is hidden
+        el.classList.add("reveal");
+        observer.observe(el);
+      });
+    }
+
+    watch(document);
+
+    // Content drawn later (the projects, from JSON) announces itself with this event
+    document.addEventListener("content:rendered", (event) =>
+      watch(event.detail.container),
+    );
   }
 
   /* 3. Rotating role text (plays one pass, then rests on your full title) */

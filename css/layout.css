@@ -187,7 +187,7 @@ main > section {
 }
 /* Marigold bar: decoration only, so --pop is safe here */
 .section-head h2::before {
-  content: '';
+  content: "";
   display: block;
   width: 64px;
   height: 8px;
@@ -248,7 +248,7 @@ main > section {
 }
 /* Dot on the line (decoration, so --pop is fine) */
 .timeline li::before {
-  content: '';
+  content: "";
   position: absolute;
   left: -9px;
   top: 0.3rem;
@@ -363,7 +363,7 @@ main > section {
 }
 .menu-icon::before,
 .menu-icon::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
 }
@@ -375,13 +375,13 @@ main > section {
 }
 
 /* Open state: the middle line fades and the other two cross into an X */
-.menu-toggle[aria-expanded='true'] .menu-icon {
+.menu-toggle[aria-expanded="true"] .menu-icon {
   background: transparent;
 }
-.menu-toggle[aria-expanded='true'] .menu-icon::before {
+.menu-toggle[aria-expanded="true"] .menu-icon::before {
   transform: translateY(6px) rotate(45deg);
 }
-.menu-toggle[aria-expanded='true'] .menu-icon::after {
+.menu-toggle[aria-expanded="true"] .menu-icon::after {
   transform: translateY(-6px) rotate(-45deg);
 }
 
@@ -447,4 +447,9 @@ main > section {
   .hero-photo {
     width: min(100%, 300px);
   }
+}
+
+/* Reserve space while the project cards load, so the sections below don't jump */
+.project-grid[aria-busy="true"] {
+  min-height: 70vh;
 }

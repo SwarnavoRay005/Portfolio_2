@@ -214,3 +214,21 @@
     padding-block: 0.4rem;
   }
 }
+
+/* ========== STATUS MESSAGES (loading, errors, no results) ========== */
+.status {
+  margin-bottom: var(--space-4);
+  font-size: var(--step-1);
+  color: var(--muted);
+}
+.status a {
+  font-weight: 700;
+  color: var(--text);
+  text-decoration-color: var(--pop);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+/* Without JavaScript, only the <noscript> message should show */
+html:not(.js) #project-status {
+  display: none;
+}

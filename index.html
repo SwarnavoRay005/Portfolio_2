@@ -32,6 +32,9 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap"
     />
 
+    <!-- Start downloading the project data while the rest of the page loads -->
+    <link rel="preload" href="data/items.json" as="fetch" crossorigin />
+
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/layout.css" />
     <link rel="stylesheet" href="css/components.css" />
@@ -55,6 +58,8 @@
     ></script>
     <script src="js/main.js" defer></script>
     <script src="js/motion.js" defer></script>
+    <!-- Keep this AFTER motion.js so the reveal listener exists before the cards arrive -->
+    <script type="module" src="js/render.js"></script>
   </head>
 
   <body>
@@ -135,7 +140,7 @@
         </div>
       </section>
 
-      <!-- PROJECTS SECTION -->
+      <!-- PROJECTS SECTION (cards are built from data/items.json by js/render.js) -->
       <section id="work" aria-labelledby="work-title">
         <div class="section-head">
           <h2 id="work-title">Selected Work</h2>
@@ -146,168 +151,17 @@
           </p>
         </div>
 
-        <ul class="project-grid">
-          <!-- SMART NOTE MANAGER -->
-          <li>
-            <article class="card">
-              <img
-                src="assets/images/Smart Note Manager.png"
-                width="1200"
-                height="750"
-                loading="lazy"
-                alt="Screenshot of the Smart Note Manager application"
-              />
-              <div class="card-body">
-                <h3>Smart Note Manager</h3>
-                <p>
-                  An AI-powered note management platform that converts PDFs,
-                  YouTube videos, audio recordings, and text into structured
-                  notes, summaries, and actionable insights.
-                </p>
-                <ul class="chips" aria-label="Tools used">
-                  <li>React.js</li>
-                  <li>Node.js</li>
-                  <li>Express.js</li>
-                  <li>MongoDB</li>
-                  <li>Groq API</li>
-                </ul>
-                <div class="card-links">
-                  <a
-                    class="link-quiet"
-                    href="https://github.com/SwarnavoRay005/Smart-Note-Manager"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Source code<span class="visually-hidden"
-                      >: Smart Note Manager</span
-                    ></a
-                  >
-                </div>
-              </div>
-            </article>
-          </li>
+        <p id="project-status" class="status" role="status">
+          Loading projects…
+        </p>
+        <noscript>
+          <p class="status">
+            The project list needs JavaScript. You can see my work on
+            <a href="https://github.com/SwarnavoRay005">my GitHub profile</a>.
+          </p>
+        </noscript>
 
-          <!-- REZFIT -->
-          <li>
-            <article class="card">
-              <img
-                src="assets/images/RezFit.png"
-                width="1200"
-                height="750"
-                loading="lazy"
-                alt="Screenshot of the RezFit AI resume analyzer"
-              />
-              <div class="card-body">
-                <h3>RezFit – AI Resume Analyzer</h3>
-                <p>
-                  An AI-powered resume analyzer that evaluates job
-                  compatibility, identifies skill gaps, generates personalized
-                  cover letters, and provides interview preparation.
-                </p>
-                <ul class="chips" aria-label="Tools used">
-                  <li>React.js</li>
-                  <li>Node.js</li>
-                  <li>Express.js</li>
-                  <li>MongoDB</li>
-                  <li>Groq API</li>
-                </ul>
-                <div class="card-links">
-                  <a
-                    class="link-quiet"
-                    href="https://github.com/SwarnavoRay005/RezFit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Source code<span class="visually-hidden">: RezFit</span></a
-                  >
-                </div>
-              </div>
-            </article>
-          </li>
-
-          <!-- FINTRACK -->
-          <li>
-            <article class="card">
-              <img
-                src="assets/images/FinTrack.png"
-                width="1200"
-                height="750"
-                loading="lazy"
-                alt="Screenshot of the FinTrack personal finance dashboard"
-              />
-              <div class="card-body">
-                <h3>FinTrack – Personal Finance Management</h3>
-                <p>
-                  A full-stack finance management application featuring expense
-                  tracking, budgeting, savings goals, financial analytics, and
-                  automated recurring transactions.
-                </p>
-                <ul class="chips" aria-label="Tools used">
-                  <li>React.js</li>
-                  <li>Node.js</li>
-                  <li>Express.js</li>
-                  <li>MongoDB</li>
-                  <li>JWT</li>
-                </ul>
-                <div class="card-links">
-                  <a
-                    class="link-quiet"
-                    href="https://github.com/SwarnavoRay005/FinTrack"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Source code<span class="visually-hidden"
-                      >: FinTrack</span
-                    ></a
-                  >
-                </div>
-              </div>
-            </article>
-          </li>
-
-          <!-- SMART CROP ADVISOR -->
-          <li>
-            <article class="card">
-              <img
-                src="assets/images/Smart Crop Recommendor.png"
-                width="1200"
-                height="750"
-                loading="lazy"
-                alt="Screenshot of the Smart Crop Advisor dashboard"
-              />
-              <div class="card-body">
-                <h3>
-                  Smart Crop Advisor – AI-Powered Crop &amp; Fertilizer
-                  Recommendation
-                </h3>
-                <p>
-                  A machine learning platform that recommends crops and
-                  fertilizers from soil nutrients (N, P, K), pH and live weather
-                  data, using a Scikit-learn Decision Tree and the OpenWeather
-                  API, with results shown in an interactive React dashboard.
-                </p>
-                <ul class="chips" aria-label="Tools used">
-                  <li>React.js</li>
-                  <li>Python</li>
-                  <li>Flask</li>
-                  <li>Scikit-learn</li>
-                  <li>Decision Tree</li>
-                  <li>OpenWeather API</li>
-                  <li>Pandas</li>
-                  <li>NumPy</li>
-                </ul>
-                <div class="card-links">
-                  <a
-                    class="link-quiet"
-                    href="https://github.com/SwarnavoRay005/Smart-Crop-Advisor"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Source code
-                    <span class="visually-hidden">: Smart Crop Advisor</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          </li>
-        </ul>
+        <ul class="project-grid" id="project-grid" aria-busy="true"></ul>
       </section>
 
       <!-- ABOUT SECTION -->
@@ -482,5 +336,20 @@
       <p>&copy; 2026 Swarnavo Ray. Designed and coded by me.</p>
       <p><a href="#home">Back to top</a></p>
     </footer>
+
+    <!-- TEMPLATES (never displayed; js/render.js copies this once per project) -->
+    <template id="project-template">
+      <li>
+        <article class="card">
+          <img width="1200" height="750" loading="lazy" alt="" />
+          <div class="card-body">
+            <h3></h3>
+            <p class="card-summary"></p>
+            <ul class="chips" aria-label="Tools used"></ul>
+            <div class="card-links"></div>
+          </div>
+        </article>
+      </li>
+    </template>
   </body>
 </html>
