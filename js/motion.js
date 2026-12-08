@@ -1,5 +1,15 @@
 (() => {
+  const root = document.documentElement;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasGsap = typeof gsap !== "undefined";
+
+  // Register the GSAP plugins that actually loaded
+  if (hasGsap) {
+    const plugins = [];
+    if (typeof ScrollTrigger !== "undefined") plugins.push(ScrollTrigger);
+    if (typeof SplitText !== "undefined") plugins.push(SplitText);
+    gsap.registerPlugin(...plugins);
+  }
 
   /* 1. Scroll progress bar (tied directly to scroll, so it runs for everyone) */
   function initProgress() {
@@ -116,16 +126,25 @@
     }, 2600);
   }
 
-  /* 4. Smooth scrolling with Lenis */
+  /* 4. Smooth scrolling with Lenis (now driven by GSAP's ticker) */
   function initSmoothScroll() {
     if (typeof Lenis === "undefined") return; // CDN blocked: native scrolling still works
 
     const lenis = new Lenis({ lerp: 0.1 });
-    function frame(time) {
-      lenis.raf(time);
+
+    if (hasGsap && typeof ScrollTrigger !== "undefined") {
+      // One shared loop: GSAP's ticker drives Lenis, and Lenis tells ScrollTrigger where we are
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      // GSAP missing: fall back to Lenis's own loop
+      const frame = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(frame);
+      };
       requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
 
     // Lenis does not know about our sticky header, so jump links need an offset
     document.addEventListener("click", (e) => {
@@ -149,9 +168,80 @@
     });
   }
 
+  /* 5. Signature moment: the hero introduces itself */
+  function initHeroIntro() {
+    // The class is set in <head>. If it is gone, reduced motion is on or the failsafe already ran.
+    if (!root.classList.contains("hero-intro")) return;
+
+    const title = document.querySelector("#hero-title");
+    if (!hasGsap || typeof SplitText === "undefined" || !title) {
+      root.classList.remove("hero-intro"); // GSAP did not load: just show the hero
+      return;
+    }
+
+    const fontsReady = document.fonts
+      ? document.fonts.ready
+      : Promise.resolve();
+    fontsReady.then(() => {
+      if (!root.classList.contains("hero-intro")) return; // failsafe fired while we waited
+
+      // Split after fonts load, or the letters would be measured in a fallback font
+      const split = SplitText.create(title, {
+        type: "words,chars",
+        tag: "span",
+        wordsClass: "split-word",
+        charsClass: "split-char",
+        aria: "auto",
+      });
+
+      const photo = document.querySelector(".hero-photo");
+      // The buttons container moves as one piece: the buttons have their own CSS transitions
+      const rest = [".hero-role", ".hero-lead", ".hero-actions"]
+        .map((selector) => document.querySelector(selector))
+        .filter(Boolean);
+
+      // Set the starting state first, then reveal the hero, so nothing flashes
+      gsap.set(split.chars, { autoAlpha: 0, yPercent: 80 });
+      gsap.set(rest, { autoAlpha: 0, y: 24 });
+      if (photo) gsap.set(photo, { autoAlpha: 0, y: 60 });
+      root.classList.remove("hero-intro");
+
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.to(split.chars, {
+        autoAlpha: 1,
+        yPercent: 0,
+        duration: 0.9,
+        stagger: 0.04,
+      });
+      if (photo) tl.to(photo, { autoAlpha: 1, y: 0, duration: 1.1 }, 0.2);
+      tl.to(rest, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1 }, 0.55);
+    });
+  }
+
+  /* 6. Gentle scroll-linked drift on the hero photo (desktop only) */
+  function initParallax() {
+    if (!hasGsap || typeof ScrollTrigger === "undefined") return;
+    if (!document.querySelector(".hero-photo")) return;
+
+    gsap.matchMedia().add("(min-width: 821px)", () => {
+      gsap.to(".hero-photo", {
+        yPercent: -6,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+    });
+  }
+
   initProgress();
   if (reduce) return; // visitors who ask for less motion get none of the rest
   initReveal();
   initRoleRotator();
   initSmoothScroll();
+  initHeroIntro();
+  initParallax();
 })();

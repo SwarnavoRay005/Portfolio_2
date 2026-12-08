@@ -102,3 +102,17 @@ html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+/* ========== HERO INTRO ========== */
+/* Hidden only while the head script's "hero-intro" class is present.
+   The class is removed when the animation starts, or after 2.5 seconds at most. */
+.hero-intro .hero-copy > *,
+.hero-intro .hero-photo {
+  visibility: hidden;
+}
+
+/* SplitText's pieces must be inline-block, or transforms won't apply to them */
+.split-word,
+.split-char {
+  display: inline-block;
+}
