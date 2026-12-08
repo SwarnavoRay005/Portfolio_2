@@ -81,31 +81,3 @@ export function renderProjects(
     new CustomEvent("content:rendered", { detail: { container: grid } }),
   );
 }
-
-function showError(status) {
-  status.textContent = "The projects couldn't be loaded. You can see them on ";
-  const link = document.createElement("a");
-  link.href = "https://github.com/SwarnavoRay005";
-  link.textContent = "my GitHub profile";
-  status.append(link, ".");
-  status.hidden = false;
-}
-
-async function init() {
-  const grid = document.querySelector(GRID_SELECTOR);
-  const status = document.querySelector("#project-status");
-  if (!grid) return;
-
-  try {
-    const projects = await loadProjects();
-    if (!projects.length) throw new Error("The project list is empty");
-    renderProjects(projects, grid);
-    if (status) status.hidden = true;
-  } catch (error) {
-    console.error(error);
-    grid.setAttribute("aria-busy", "false");
-    if (status) showError(status);
-  }
-}
-
-init();

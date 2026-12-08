@@ -453,3 +453,22 @@ main > section {
 .project-grid[aria-busy="true"] {
   min-height: 70vh;
 }
+
+/* ========== HEADER ACTIONS (theme toggle and menu button) ========== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: var(--space-4);
+}
+/* The nav sits next to the buttons, on the right */
+.site-header nav {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  /* On phones the nav is a dropdown, so the buttons take the right edge */
+  .js .site-header .header-actions {
+    margin-left: auto;
+  }
+}

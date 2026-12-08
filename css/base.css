@@ -9,6 +9,7 @@
   --accent-contrast: #fff3d1; /* text placed on top of --accent */
   --pop: #f2a900; /* marigold: shapes and decoration only, never text */
   --line: rgba(42, 23, 16, 0.18);
+  color-scheme: light;
 
   /* Typography */
   --font-display: "Bricolage Grotesque", Georgia, serif;
@@ -60,6 +61,7 @@
     --pop: #e8604c; /* warm coral for decoration */
     --line: rgba(251, 235, 211, 0.18);
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
@@ -72,6 +74,7 @@
   --pop: #e8604c;
   --line: rgba(251, 235, 211, 0.18);
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
 }
 
 /* ========== RESET ========== */

@@ -7,6 +7,14 @@
     <script>
       document.documentElement.classList.add("js");
 
+      // Apply a saved theme choice before the page paints, so it never flashes the wrong colors
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+
       // Hero intro: the hero stays hidden only until GSAP is ready.
       // If anything is slow or fails, it is shown after 2.5 seconds anyway.
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -57,9 +65,10 @@
       defer
     ></script>
     <script src="js/main.js" defer></script>
+    <script src="js/theme.js" defer></script>
     <script src="js/motion.js" defer></script>
     <!-- Keep this AFTER motion.js so the reveal listener exists before the cards arrive -->
-    <script type="module" src="js/render.js"></script>
+    <script type="module" src="js/projects.js"></script>
   </head>
 
   <body>
@@ -78,15 +87,34 @@
         </ul>
       </nav>
 
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-        aria-label="Menu"
-      >
-        <span class="menu-icon" aria-hidden="true"></span>
-      </button>
+      <div class="header-actions">
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Dark mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+            />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Menu"
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+      </div>
     </header>
 
     <main id="main">
@@ -140,7 +168,7 @@
         </div>
       </section>
 
-      <!-- PROJECTS SECTION (cards are built from data/items.json by js/render.js) -->
+      <!-- PROJECTS SECTION (built from data/items.json by js/projects.js) -->
       <section id="work" aria-labelledby="work-title">
         <div class="section-head">
           <h2 id="work-title">Selected Work</h2>
@@ -160,6 +188,45 @@
             <a href="https://github.com/SwarnavoRay005">my GitHub profile</a>.
           </p>
         </noscript>
+
+        <!-- Hidden until the data has loaded, so nobody sees controls that do nothing -->
+        <div id="project-tools" class="project-tools" hidden>
+          <div
+            id="project-filters"
+            class="filters"
+            role="group"
+            aria-label="Filter projects by category"
+          ></div>
+
+          <div class="search" role="search">
+            <label for="project-search" class="visually-hidden"
+              >Search projects</label
+            >
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Search projects or tools"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <p
+          id="project-count"
+          class="results-count"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <div id="project-empty" class="empty" hidden>
+          <p>
+            No projects match your search. Try another word, or clear the
+            filters.
+          </p>
+          <button type="button" class="btn btn--ghost" id="project-clear">
+            Clear filters
+          </button>
+        </div>
 
         <ul class="project-grid" id="project-grid" aria-busy="true"></ul>
       </section>
@@ -337,7 +404,7 @@
       <p><a href="#home">Back to top</a></p>
     </footer>
 
-    <!-- TEMPLATES (never displayed; js/render.js copies this once per project) -->
+    <!-- TEMPLATES (never displayed; js/projects.js copies this once per project) -->
     <template id="project-template">
       <li>
         <article class="card">
