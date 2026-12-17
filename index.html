@@ -29,8 +29,81 @@
 
     <meta
       name="description"
-      content="Portfolio of Swarnavo Ray, a full-stack developer and QA automation engineer who builds MERN stack web apps and AI-powered tools with a focus on software quality."
+      content="Swarnavo Ray is a full-stack developer and QA automation engineer building MERN stack web apps and AI-powered tools with a focus on software quality."
     />
+    <meta name="author" content="Swarnavo Ray" />
+    <link rel="canonical" href="https://swarnavoray005.github.io/portfolio/" />
+
+    <!-- Colors the browser bar on phones -->
+    <meta name="theme-color" content="#fff3d1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1e130e" media="(prefers-color-scheme: dark)" />
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, Facebook, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Swarnavo Ray" />
+    <meta property="og:title" content="Swarnavo Ray | Full Stack Developer and QA Automation" />
+    <meta
+      property="og:description"
+      content="Swarnavo Ray is a full-stack developer and QA automation engineer building MERN stack web apps and AI-powered tools with a focus on software quality."
+    />
+    <meta property="og:url" content="https://swarnavoray005.github.io/portfolio/" />
+    <meta
+      property="og:image"
+      content="https://swarnavoray005.github.io/portfolio/assets/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Swarnavo Ray, full stack developer and QA automation engineer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Structured data: tells search engines who this site belongs to -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://swarnavoray005.github.io/portfolio/#person",
+            "name": "Swarnavo Ray",
+            "url": "https://swarnavoray005.github.io/portfolio/",
+            "image": "https://swarnavoray005.github.io/portfolio/assets/images/profile-840.webp",
+            "jobTitle": "Full Stack Developer and QA Automation Engineer",
+            "description": "Full-stack developer and QA automation engineer who builds MERN stack web apps and AI-powered tools.",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Institute of Engineering and Management, Kolkata"
+            },
+            "knowsAbout": [
+              "MERN stack",
+              "React",
+              "Node.js",
+              "QA automation",
+              "Selenium",
+              "Machine learning"
+            ],
+            "sameAs": [
+              "https://github.com/SwarnavoRay005",
+              "https://www.linkedin.com/in/swarnavo005/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://swarnavoray005.github.io/portfolio/#website",
+            "url": "https://swarnavoray005.github.io/portfolio/",
+            "name": "Swarnavo Ray",
+            "publisher": {
+              "@id": "https://swarnavoray005.github.io/portfolio/#person"
+            }
+          }
+        ]
+      }
+    </script>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,7 +112,6 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap"
     />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="modulepreload" href="js/projects.js" />
     <link rel="modulepreload" href="js/render.js" />
 
@@ -69,11 +141,11 @@
     ></script>
     <script src="js/main.js" defer></script>
     <script src="js/theme.js" defer></script>
+    <script src="js/form.js" defer></script>
     <script src="js/motion.js" defer></script>
     <!-- Keep this AFTER motion.js so the reveal listener exists before the cards arrive -->
     <script type="module" src="js/projects.js"></script>
   </head>
-
   <body>
     <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
