@@ -19,6 +19,23 @@ export async function loadProjects(url = DATA_URL) {
   });
 }
 
+/* sizes matches the card layout in components.css:
+   wide screens show the image in about 5/11 of a 1200px container (545px),
+   tablets in about 42% of the viewport, phones in the full width */
+const IMAGE_SIZES = "(min-width: 1300px) 545px, (min-width: 821px) 42vw, 100vw";
+
+/* "image" in items.json can be a base path (assets/images/rezfit) or a full file name.
+   A base path expands to the two WebP sizes made by scripts/optimize-images.mjs. */
+function setImage(image, source) {
+  if (/\.[a-z0-9]+$/i.test(source)) {
+    image.src = source; // a full file name: use it exactly as written
+    return;
+  }
+  image.src = `${source}-1200.webp`;
+  image.srcset = `${source}-640.webp 640w, ${source}-1200.webp 1200w`;
+  image.sizes = IMAGE_SIZES;
+}
+
 /* Turn one project object into a card, using the <template> in index.html.
    textContent is used throughout, so characters like & or < are always shown literally. */
 function buildCard(project, template) {
@@ -26,7 +43,7 @@ function buildCard(project, template) {
   if (project.id) item.dataset.id = project.id;
 
   const image = item.querySelector("img");
-  image.src = project.image;
+  setImage(image, project.image);
   image.alt = project.imageAlt || "";
 
   item.querySelector("h3").textContent = project.title;

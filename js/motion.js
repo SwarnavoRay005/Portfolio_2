@@ -205,7 +205,6 @@
         aria: "auto",
       });
 
-      const photo = document.querySelector(".hero-photo");
       // The buttons container moves as one piece: the buttons have their own CSS transitions
       const rest = [".hero-role", ".hero-lead", ".hero-actions"]
         .map((selector) => document.querySelector(selector))
@@ -214,7 +213,6 @@
       // Set the starting state first, then reveal the hero, so nothing flashes
       gsap.set(split.chars, { autoAlpha: 0, yPercent: 80 });
       gsap.set(rest, { autoAlpha: 0, y: 24 });
-      if (photo) gsap.set(photo, { autoAlpha: 0, y: 60 });
       root.classList.remove("hero-intro");
 
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -224,7 +222,6 @@
         duration: 0.9,
         stagger: 0.04,
       });
-      if (photo) tl.to(photo, { autoAlpha: 1, y: 0, duration: 1.1 }, 0.2);
       tl.to(rest, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1 }, 0.55);
     });
   }

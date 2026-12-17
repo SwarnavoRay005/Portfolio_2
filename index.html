@@ -39,6 +39,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap"
     />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="modulepreload" href="js/projects.js" />
+    <link rel="modulepreload" href="js/render.js" />
 
     <!-- Start downloading the project data while the rest of the page loads -->
     <link rel="preload" href="data/items.json" as="fetch" crossorigin />
@@ -160,9 +163,10 @@
 
         <div class="hero-photo">
           <img
-            src="assets/images/Picture.jpeg"
-            width="600"
-            height="750"
+            src="assets/images/profile-840.webp"
+            width="840"
+            height="1050"
+            fetchpriority="high"
             alt="Portrait of Swarnavo Ray"
           />
         </div>

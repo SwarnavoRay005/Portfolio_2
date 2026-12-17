@@ -106,8 +106,7 @@ html.lenis body {
 /* ========== HERO INTRO ========== */
 /* Hidden only while the head script's "hero-intro" class is present.
    The class is removed when the animation starts, or after 2.5 seconds at most. */
-.hero-intro .hero-copy > *,
-.hero-intro .hero-photo {
+.hero-intro .hero-copy > * {
   visibility: hidden;
 }
 
@@ -115,4 +114,33 @@ html.lenis body {
 .split-word,
 .split-char {
   display: inline-block;
+}
+
+/* The photo animates in with CSS, so it never waits for JavaScript */
+.hero-photo img {
+  animation: photo-in 900ms var(--ease-out) both;
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* ========== WINDOWS HIGH CONTRAST (forced colors) ========== */
+@media (forced-colors: active) {
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .filter[aria-pressed="true"] {
+    border-width: 4px;
+    text-decoration: underline;
+  }
+  .scroll-progress {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
 }
