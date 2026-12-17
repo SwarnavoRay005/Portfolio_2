@@ -36,6 +36,36 @@
   color: var(--bg);
 }
 
+/* ========== CV DOWNLOAD BUTTON ========== */
+.btn--cv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.btn--cv svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.btn--cv:hover svg {
+  transform: translateY(2px);
+}
+
+.btn--cv:focus-visible {
+  outline: 3px solid var(--pop);
+  outline-offset: 4px;
+}
+
 /* Quiet text link with a marigold underline */
 .link-quiet {
   display: inline-flex;
